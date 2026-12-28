@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
-        - 'pr1metine/setup-processing@v2.1.0'
+        - 'pr1metine/setup-processing@v2.2.0'
     '.github/workflows/compliance.yml':
         - 'codingjoe/galactica@v1.0.0'
     '.github/workflows/pr.yml':
@@ -33,8 +33,8 @@ dependencies:
         commit: 'sha1-4bd597a09afdb40f8f1af5a6a8e1fa82205f0953'
         owner_id: 1772890
         repo_id: 1121203731
-    'pr1metine/setup-processing@v2.1.0':
-        ref: 'v2.1.0'
-        commit: 'sha1-9ae7e43033deed616c1d21421353eaad8a4e5809'
+    'pr1metine/setup-processing@v2.2.0':
+        ref: 'v2.2.0'
+        commit: 'sha1-ad5e4c53ff0916d1774b3420e09a14760b8d00de'
         owner_id: 50841263
         repo_id: 260690198
