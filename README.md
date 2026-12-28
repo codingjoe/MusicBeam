@@ -14,10 +14,10 @@ The latest releases can be found at: [musicbeam.org](http://www.musicbeam.org)
 
 ## Contributing
 
-MusicBeam is writing in Processing a Java sublanguage. It is extremely easy to write even without prior coding experience.
+MusicBeam is writing in Processing a Java sublanguage. It is easy to write even without prior coding experience.
 
 ### Setting up the Processing
-MusicBeam is written in Processing. Therefore first step is to setup Processing, which is very simple.
+MusicBeam is written in Processing. Therefore first step is to setup Processing, which is simple.
 Just go do [processing.org][Processing] and download the latest version for you operating system.
 If you are having trouble setting up Processing make sure to check out their [Supported Platforms Guide](https://github.com/processing/processing/wiki/Supported-Platforms).
 
