@@ -17,12 +17,14 @@ jobs:
           tag: processing-1293-4.3
           asset-name: processing-4.3-linux-x64.tgz
       - name: Install Processing libs
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           sudo apt install wget curl -y
-          curl -s https://api.github.com/repos/sojamo/controlp5/releases/latest | jq -r '.assets[0]["browser_download_url"]' | xargs -L 1 wget -q
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/sojamo/controlp5/releases/latest | jq -r '.assets[0]["browser_download_url"]' | xargs -L 1 curl -fsSLO
           unzip -d ${{steps.setup-processing.outputs.install-dir}}/modes/java/libraries controlP5*
-          curl -s https://api.github.com/repos/ddf/Minim/releases/latest | jq -r '.["zipball_url"]' | xargs -L 1 wget -q
-          unzip -d ${{steps.setup-processing.outputs.install-dir}}/modes/java/libraries v*
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/ddf/Minim/releases/latest | jq -r '.["zipball_url"]' | xargs -L 1 curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -o minim.zip
+          unzip -d ${{steps.setup-processing.outputs.install-dir}}/modes/java/libraries minim.zip
           sudo mv ${{steps.setup-processing.outputs.install-dir}}/modes/java/libraries/ddf-Minim-* ${{steps.setup-processing.outputs.install-dir}}/modes/java/libraries/minim
       - name: Linux build
         run: processing-java --sketch=./MusicBeam --output=./output --force --export
@@ -43,12 +45,14 @@ jobs:
           tag: processing-1293-4.3
           asset-name: processing-4.3-linux-x64.tgz
       - name: Install Processing libs
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           sudo apt install wget curl -y
-          curl -s https://api.github.com/repos/sojamo/controlp5/releases/latest | jq -r '.assets[0]["browser_download_url"]' | xargs -L 1 wget -q
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/sojamo/controlp5/releases/latest | jq -r '.assets[0]["browser_download_url"]' | xargs -L 1 curl -fsSLO
           unzip -d ${{steps.setup-processing.outputs.install-dir}}/modes/java/libraries controlP5*
-          curl -s https://api.github.com/repos/ddf/Minim/releases/latest | jq -r '.["zipball_url"]' | xargs -L 1 wget -q
-          unzip -d ${{steps.setup-processing.outputs.install-dir}}/modes/java/libraries v*
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/ddf/Minim/releases/latest | jq -r '.["zipball_url"]' | xargs -L 1 curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -o minim.zip
+          unzip -d ${{steps.setup-processing.outputs.install-dir}}/modes/java/libraries minim.zip
           sudo mv ${{steps.setup-processing.outputs.install-dir}}/modes/java/libraries/ddf-Minim-* ${{steps.setup-processing.outputs.install-dir}}/modes/java/libraries/minim
       - name: Windows build
         run: processing-java --sketch=./MusicBeam --output=./output --variant=windows-amd64 --force --export
