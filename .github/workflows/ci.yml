@@ -1,11 +1,9 @@
 name: CI
-
 on:
   pull_request:
   push:
     branches:
-      - master
-
+      - main
 jobs:
   Ubuntu:
     runs-on: ubuntu-latest
@@ -14,7 +12,10 @@ jobs:
         uses: actions/checkout@v7.0.1
       - name: Setup Processing
         id: setup-processing
-        uses: pr1metine/setup-processing@v2.1.0
+        uses: pr1metine/setup-processing@v2.2.0
+        with:
+          tag: processing-1293-4.3
+          asset-name: processing-4.3-linux-x64.tgz
       - name: Install Processing libs
         run: |
           sudo apt install wget curl -y
@@ -30,7 +31,6 @@ jobs:
         with:
           name: Linux Build
           path: output
-
   Windows:
     runs-on: ubuntu-latest
     steps:
@@ -38,7 +38,10 @@ jobs:
         uses: actions/checkout@v7.0.1
       - name: Setup Processing
         id: setup-processing
-        uses: pr1metine/setup-processing@v2.1.0
+        uses: pr1metine/setup-processing@v2.2.0
+        with:
+          tag: processing-1293-4.3
+          asset-name: processing-4.3-linux-x64.tgz
       - name: Install Processing libs
         run: |
           sudo apt install wget curl -y
@@ -54,4 +57,3 @@ jobs:
         with:
           name: Windows Build
           path: output
-
