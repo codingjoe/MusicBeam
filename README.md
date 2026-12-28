@@ -14,23 +14,20 @@ The latest releases can be found at: [musicbeam.org](http://www.musicbeam.org)
 
 ## Contributing
 
-MusicBeam is writing in Processing a Java sublanguage. It is easy to write even without prior coding experience.
+MusicBeam is written in Processing, a Java sublanguage. It is easy to write even without prior coding experience.
 
-### Setting up the Processing
-MusicBeam is written in Processing. Therefore first step is to setup Processing, which is simple.
-Just go do [processing.org][Processing] and download the latest version for you operating system.
-If you are having trouble setting up Processing make sure to check out their [Supported Platforms Guide](https://github.com/processing/processing/wiki/Supported-Platforms).
+### Setting up Processing
 
-The next step is to install the needed third party libraries.
-Simply open the Processing IDE and go to *Sketch > Import Library... > Add Library...*
-This will open the *Contribution Manager*.
+The first step is to install Processing. Download the latest version for your operating system from [processing.org][Processing]. If you have trouble setting up Processing, see the [Supported Platforms Guide](https://github.com/processing/processing/wiki/Supported-Platforms).
 
-All thats left to do is to search and install for the libraries:
+Open the Processing IDE and go to *Sketch > Import Library... > Add Library...*
+
+Search for and install these libraries:
 
 - **ControlP5**
 - **Minim**
 
-That's it, open the `MusicBeam.pde` file and hit play.
+Then open the `MusicBeam.pde` file and click play.
 
 [Processing]: http://processing.org
 
